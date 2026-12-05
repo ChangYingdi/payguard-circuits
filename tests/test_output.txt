@@ -1,0 +1,11 @@
+single_le: 65536 exhaustive cases
+cooldown_ge: 65536 exhaustive cases
+category_in: 256 exhaustive cases
+daily_le: 3246 boundary+random cases
+policy_all: 3648 boundary+random cases (x2 checks: reference + singles)
+saturation: 504 property cases
+codec fixture (ViperX cooldown_ge): 65537 cases
+codec: latch/packing/rejection checks passed (65547 total in fn)
+
+TOTAL: 204273 cases, 0 failures
+RESULT: ALL PASS
