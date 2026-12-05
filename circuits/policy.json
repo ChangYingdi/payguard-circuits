@@ -1,0 +1,1 @@
+{"allowedCategories":[1,2,4,7],"categoryNames":{"1":"services","2":"compute","4":"data","7":"tools"},"comment":"Payguard Circuits demo policy. Amounts are policy units (whole tokens of the demo asset). Limits must be < 65535 so saturated inputs still fail a ceiling (ViperX generator rule).","cooldownSeconds":60,"dailyLimit":2500,"singleLimit":1000}
