@@ -1,0 +1,24 @@
+Payguard Circuits — agent demo (offline simulation of the taped-out netlists)
+policy: single <= 1000, daily <= 2500, cooldown >= 60s, categories {1, 2, 4, 7}
+#1 t+0s pay 250 to category 2 (compute) — GPU minutes for inference
+     spentToday=0 secondsSinceLast=inf -> ALLOW
+#2 t+30s pay 800 to category 4 (data) — dataset purchase, 30s after the last payment: too soon
+     spentToday=250 secondsSinceLast=30 -> DENY (reasons=4: cooldown not yet met)
+#3 t+31s pay 800 to category 4 (data) — same purchase at 61s: cooldown met
+     spentToday=250 secondsSinceLast=61 -> ALLOW
+#4 t+3600s pay 950 to category 1 (services) — API subscription top-up
+     spentToday=1050 secondsSinceLast=3600 -> ALLOW
+#5 t+3600s pay 1200 to category 2 (compute) — big training run: over the single limit (and the day)
+     spentToday=2000 secondsSinceLast=3600 -> DENY (reasons=3: single-payment limit exceeded; daily limit exceeded)
+#6 t+120s pay 600 to category 7 (tools) — small, but it would push the day over the daily limit
+     spentToday=2000 secondsSinceLast=3720 -> DENY (reasons=2: daily limit exceeded)
+#7 t+120s pay 100 to category 3 (marketing) — category not on the allowlist
+     spentToday=2000 secondsSinceLast=3840 -> DENY (reasons=8: counterparty category not allowed)
+#8 t+120s pay 100 to category 16 (unknown-16) — category code out of range
+     spentToday=2000 secondsSinceLast=3960 -> DENY (reasons=8: counterparty category not allowed)
+#9 t+120s pay 70000 to category 2 (compute) — absurd amount (saturates the 16-bit input)
+     spentToday=2000 secondsSinceLast=4080 -> DENY (reasons=3: single-payment limit exceeded; daily limit exceeded)
+#10 t+86400s pay 500 to category 2 (compute) — next day: daily window has rolled over
+     spentToday=0 secondsSinceLast=90480 -> ALLOW
+
+All verdicts: circuits == reference semantics. On-chain, PayguardGateway.pay() enforces exactly these decisions.

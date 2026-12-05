@@ -1,0 +1,1 @@
+{"description":"Payguard Circuits agent demo: proposes payments, TapeOut netlists decide (offline simulation of the exact on-chain circuits).","name":"payguard-agent-demo","private":true,"scripts":{"demo":"node src/demo.ts"},"type":"module"}
